@@ -80,7 +80,7 @@ foreach ($tiers as $tier_index => $tier) {
           </p>
         <?php endif; ?>
       </div>
-      <a class="mt-btn-primary mt-community-join mt-mobile-join mt-mobile-only" href="<?php echo esc_url($profile_url); ?>">
+      <a class="mt-btn-primary mt-community-join mt-mobile-join" data-mt-sticky-join href="<?php echo esc_url($profile_url); ?>">
         <?php echo esc_html(ghalya_content_text($content, 'join_button')); ?>
         <span class="mt-arrow-dot" aria-hidden="true">
           <img class="mt-up-arrow" src="<?php echo esc_url(ghalya_asset_url('images/up-arrow.svg')); ?>" alt="" />
@@ -102,7 +102,7 @@ foreach ($tiers as $tier_index => $tier) {
             <img class="mt-earn-icon" src="<?php echo esc_url(ghalya_asset_url('images/sparkles-icon.svg')); ?>" alt="" />
             <?php echo esc_html(ghalya_content_text($content, 'earn_note')); ?>
           </div>
-          <div class="d-flex flex-wrap gap-3 pt-4">
+          <div class="d-flex flex-wrap gap-3 pt-4" data-mt-hero-join>
             <a class="mt-btn-primary mt-community-join" href="<?php echo esc_url($profile_url); ?>"><?php echo esc_html(ghalya_content_text($content, 'join_button')); ?></a>
           </div>
         </div>

@@ -28,5 +28,8 @@ $benefit_icons = array('earn-icon.svg', 'grow-icon.svg', 'brand-partner-icon.svg
           </div>
         <?php endforeach; ?>
       </div>
+      <?php if (ghalya_content_text($content, 'benefits_more') !== '') : ?>
+        <p class="mt-benefits-more"><?php echo esc_html(ghalya_content_text($content, 'benefits_more')); ?></p>
+      <?php endif; ?>
     </div>
   </section>

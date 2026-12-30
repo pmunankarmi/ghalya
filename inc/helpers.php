@@ -301,6 +301,45 @@ function ghalya_application_label($key)
     return $translated;
 }
 
+/** Join the badge prefix and tier name without repeating a prefix already in the name. */
+function ghalya_tier_badge($prefix, $tier_name)
+{
+    $prefix = trim((string) $prefix);
+    $tier_name = trim((string) $tier_name);
+
+    if ($prefix === '' || $tier_name === '' || strpos($tier_name, $prefix) !== false) {
+        return $tier_name;
+    }
+
+    return $prefix . ' · ' . $tier_name;
+}
+
+/** Render plain text as paragraphs, turning consecutive "1. " lines into a numbered list. */
+function ghalya_plain_text_html($text)
+{
+    $html = '';
+    $in_list = false;
+
+    foreach (preg_split('/\R/u', trim((string) $text)) as $line) {
+        $line = trim($line);
+
+        if ($line === '') {
+            continue;
+        }
+
+        $is_item = preg_match('/^\d{1,2}[.)]\s+(.+)$/u', $line, $matches) === 1;
+
+        if ($is_item !== $in_list) {
+            $html .= $is_item ? '<ol>' : '</ol>';
+            $in_list = $is_item;
+        }
+
+        $html .= $is_item ? '<li>' . esc_html($matches[1]) . '</li>' : '<p>' . esc_html($line) . '</p>';
+    }
+
+    return $html . ($in_list ? '</ol>' : '');
+}
+
 function ghalya_asset_url($path)
 {
     $path = ltrim($path, '/');

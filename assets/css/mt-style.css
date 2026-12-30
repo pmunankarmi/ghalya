@@ -930,6 +930,54 @@ a {
   border-color: var(--mt-pink);
   box-shadow: 0 0 0 4px rgba(255, 35, 152, 0.1);
 }
+.mt-textarea {
+  display: block;
+  min-height: 120px;
+  resize: vertical;
+}
+.mt-char-count {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--mt-ink-soft);
+  font-size: 0.75rem;
+  text-align: right;
+}
+[dir="rtl"] .mt-char-count {
+  text-align: left;
+}
+
+/* Native date inputs ignore placeholder text, so draw it until a date is set. */
+.mt-date-field {
+  position: relative;
+}
+.mt-date-field input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  margin: 0;
+  transform: translateY(-50%);
+}
+[dir="rtl"] .mt-date-field .mt-input {
+  padding-left: 3rem;
+}
+[dir="rtl"] .mt-date-field input::-webkit-calendar-picker-indicator {
+  right: auto;
+  left: 1rem;
+}
+.mt-date-field.mt-is-empty:not(:focus-within)::before {
+  position: absolute;
+  display: flex;
+  inset-block: 0;
+  inset-inline-start: 1rem;
+  align-items: center;
+  color: #757575;
+  content: attr(data-mt-placeholder);
+  pointer-events: none;
+}
+.mt-date-field.mt-is-empty:not(:focus-within) .mt-input {
+  color: transparent;
+}
+
 .mt-form-actions {
   display: flex;
   justify-content: space-between;
@@ -1018,6 +1066,7 @@ a {
   font-size: 0.86rem;
   font-weight: 700;
   letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 .mt-tier-amount {
   margin: 0;
@@ -1165,6 +1214,43 @@ a {
 .mt-terms-card li {
   color: var(--mt-ink-soft);
   line-height: 1.78;
+}
+.mt-terms-card ol {
+  margin: 0 0 1rem;
+  padding-inline-start: 1.5rem;
+}
+.mt-terms-card li + li {
+  margin-top: 0.5rem;
+}
+
+#benefits .mt-benefits-more {
+  margin: 2.5rem 0 0;
+  color: var(--mt-purple-deep);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Bottom Join button: always shown on phones, after the hero button elsewhere. */
+@media (min-width: 576px) {
+  .mt-mobile-join {
+    position: fixed;
+    z-index: 40;
+    bottom: 24px;
+    left: 50%;
+    visibility: hidden;
+    opacity: 0;
+    transform: translate(-50%, 12px);
+    transition:
+      opacity 160ms ease,
+      transform 160ms ease,
+      visibility 160ms;
+  }
+  .mt-mobile-join.mt-is-visible {
+    visibility: visible;
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 }
 
 .mt-mobile-only {
