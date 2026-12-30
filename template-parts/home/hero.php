@@ -3,6 +3,8 @@ $content = isset($args['content']) && is_array($args['content']) ? $args['conten
 $profile_url = isset($args['profile_url']) ? (string) $args['profile_url'] : '';
 $tiers = ghalya_content_rows($content, 'tiers');
 $active_tier_index = 0;
+$breakdown_label = ghalya_content_text($content, 'hero_breakdown_label');
+$breakdown_text = ghalya_content_text($content, 'hero_breakdown_text');
 
 foreach ($tiers as $tier_index => $tier) {
     if (!empty($tier['active'])) {
@@ -71,6 +73,12 @@ foreach ($tiers as $tier_index => $tier) {
             </div>
           <?php endforeach; ?>
         </div>
+        <?php if (trim($breakdown_text) !== '') : ?>
+          <p class="mt-3 mb-0 small">
+            <strong><?php echo esc_html($breakdown_label); ?></strong>
+            <?php echo esc_html($breakdown_text); ?>
+          </p>
+        <?php endif; ?>
       </div>
       <a class="mt-btn-primary mt-community-join mt-mobile-join mt-mobile-only" href="<?php echo esc_url($profile_url); ?>">
         <?php echo esc_html(ghalya_content_text($content, 'join_button')); ?>
@@ -151,6 +159,12 @@ foreach ($tiers as $tier_index => $tier) {
               <?php endforeach; ?>
             </div>
           </div>
+          <?php if (trim($breakdown_text) !== '') : ?>
+            <p class="mt-3 mb-0 small px-3">
+              <strong><?php echo esc_html($breakdown_label); ?></strong>
+              <?php echo esc_html($breakdown_text); ?>
+            </p>
+          <?php endif; ?>
         </div>
       </div>
     </div>

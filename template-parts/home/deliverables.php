@@ -1,6 +1,8 @@
 <?php
 $content = isset($args['content']) && is_array($args['content']) ? $args['content'] : array();
 $deliverable_icons = array('store-icon.svg', 'reels-icon.svg', '2-story-icon.svg', 'fast-payout-icon.svg');
+$club_steps = ghalya_content_rows($content, 'club_steps');
+$club_title = ghalya_content_text($content, 'club_works_title');
 ?>
 <section class="mt-section mt-section-white mt-deliver-section" aria-labelledby="deliver-title">
     <div class="container">
@@ -29,5 +31,21 @@ $deliverable_icons = array('store-icon.svg', 'reels-icon.svg', '2-story-icon.svg
           </div>
         </div>
       </div>
+      <?php if ($club_steps) : ?>
+        <section class="mt-5" aria-labelledby="club-works-title" data-aos="fade-up">
+          <h3 class="mt-section-title text-center" id="club-works-title"><?php echo esc_html($club_title); ?></h3>
+          <ol class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 justify-content-center list-unstyled mt-3 mb-0">
+            <?php foreach (array_values($club_steps) as $index => $step) : ?>
+              <li class="col">
+                <article class="mt-card h-100">
+                  <div class="mt-icon-shell" aria-hidden="true"><span class="fw-bold"><?php echo esc_html((string) ($index + 1)); ?></span></div>
+                  <h3><?php echo esc_html($step['title'] ?? ''); ?></h3>
+                  <p><?php echo esc_html($step['description'] ?? ''); ?></p>
+                </article>
+              </li>
+            <?php endforeach; ?>
+          </ol>
+        </section>
+      <?php endif; ?>
     </div>
   </section>

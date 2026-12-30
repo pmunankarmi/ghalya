@@ -11,7 +11,7 @@ $benefit_icons = array('earn-icon.svg', 'grow-icon.svg', 'brand-partner-icon.svg
           <p class="mt-section-copy"><?php echo esc_html(ghalya_content_text($content, 'benefits_intro')); ?></p>
         <?php endif; ?>
       </div>
-      <div class="row g-4">
+      <div class="row g-4 justify-content-center">
         <?php foreach (ghalya_content_rows($content, 'benefits') as $index => $benefit) : ?>
           <div class="col-md-6 col-xl-3">
             <article class="mt-card" data-aos="fade-up"<?php echo $index ? ' data-aos-delay="' . esc_attr((string) ($index * 80)) . '"' : ''; ?>>

@@ -203,6 +203,8 @@ function ghalya_acf_home_fields()
         ghalya_acf_plain_field('home', 'reward_suffix', __('Default mobile reward suffix', 'ghalya')),
         ghalya_acf_plain_field('home', 'reward_desktop_suffix', __('Default desktop reward suffix', 'ghalya')),
         ghalya_acf_plain_field('home', 'reward_detail', __('Default reward details', 'ghalya')),
+        ghalya_acf_plain_field('home', 'hero_breakdown_label', __('Deliverables breakdown heading', 'ghalya')),
+        ghalya_acf_plain_field('home', 'hero_breakdown_text', __('Deliverables breakdown text', 'ghalya'), 'textarea', array('rows' => 2, 'new_lines' => '')),
         ghalya_acf_plain_field('home', 'tiers_label', __('Tier-list description', 'ghalya')),
         $tier_field,
         ghalya_acf_plain_field('home', 'join_button', __('Join button', 'ghalya')),
@@ -236,6 +238,15 @@ function ghalya_acf_home_fields()
         ghalya_acf_plain_field('home', 'deliver_eyebrow', __('Deliverables eyebrow', 'ghalya')),
         ghalya_acf_plain_field('home', 'deliver_title', __('Deliverables title', 'ghalya')),
         $deliverables_field,
+        ghalya_acf_plain_field('home', 'club_works_title', __('How Ghalya Club works heading', 'ghalya')),
+        ghalya_acf_plain_field('home', 'club_steps', __('How Ghalya Club works steps', 'ghalya'), 'repeater', array(
+            'layout' => 'block',
+            'button_label' => __('Add step', 'ghalya'),
+            'sub_fields' => array(
+                ghalya_acf_plain_field('home_club_steps', 'title', __('Step title', 'ghalya')),
+                ghalya_acf_plain_field('home_club_steps', 'description', __('Step description', 'ghalya'), 'textarea', array('rows' => 3, 'new_lines' => '')),
+            ),
+        )),
 
         ghalya_acf_section_tab('eligibility', __('Eligibility', 'ghalya')),
         ghalya_acf_plain_field('home', 'looking_eyebrow', __('Eligibility eyebrow', 'ghalya')),
@@ -330,6 +341,43 @@ function ghalya_register_acf_fields()
     ));
 }
 add_action('acf/init', 'ghalya_register_acf_fields');
+
+/** Supply language-specific defaults for new fields on already-created home pages. */
+function ghalya_load_home_field_default($value, $post_id, $field)
+{
+    $field_name = str_replace('field_ghalya_home_', '', $field['key']);
+    if (!is_numeric($post_id) || metadata_exists('post', (int) $post_id, 'ghalya_home_content_' . $field_name)) {
+        return $value;
+    }
+
+    $language = function_exists('pll_get_post_language') ? pll_get_post_language((int) $post_id, 'slug') : '';
+    if (!in_array($language, array('en', 'ar'), true)) {
+        $language = get_post_meta((int) $post_id, '_ghalya_language', true);
+    }
+
+    $defaults = ghalya_default_content('home', $language === 'ar' ? 'ar' : 'en');
+    return $defaults[$field_name] ?? $value;
+}
+add_filter('acf/load_value/key=field_ghalya_home_hero_breakdown_label', 'ghalya_load_home_field_default', 10, 3);
+add_filter('acf/load_value/key=field_ghalya_home_hero_breakdown_text', 'ghalya_load_home_field_default', 10, 3);
+add_filter('acf/load_value/key=field_ghalya_home_club_works_title', 'ghalya_load_home_field_default', 10, 3);
+
+/** Repeater load defaults use ACF sub-field keys before value formatting. */
+function ghalya_load_club_steps_default($value, $post_id, $field)
+{
+    if (!is_numeric($post_id) || metadata_exists('post', (int) $post_id, 'ghalya_home_content_club_steps')) {
+        return $value;
+    }
+
+    $rows = ghalya_load_home_field_default($value, $post_id, $field);
+    return is_array($rows) ? array_map(function ($row) {
+        return array(
+            'field_ghalya_home_club_steps_title' => $row['title'],
+            'field_ghalya_home_club_steps_description' => $row['description'],
+        );
+    }, $rows) : $value;
+}
+add_filter('acf/load_value/key=field_ghalya_home_club_steps', 'ghalya_load_club_steps_default', 10, 3);
 
 function ghalya_register_acf_options()
 {
