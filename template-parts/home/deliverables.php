@@ -32,19 +32,25 @@ $club_title = ghalya_content_text($content, 'club_works_title');
         </div>
       </div>
       <?php if ($club_steps) : ?>
-        <section class="mt-5" aria-labelledby="club-works-title" data-aos="fade-up">
-          <h3 class="mt-section-title text-center" id="club-works-title"><?php echo esc_html($club_title); ?></h3>
-          <ol class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 justify-content-center list-unstyled mt-3 mb-0">
-            <?php foreach (array_values($club_steps) as $index => $step) : ?>
-              <li class="col">
-                <article class="mt-card h-100">
-                  <div class="mt-icon-shell" aria-hidden="true"><span class="fw-bold"><?php echo esc_html((string) ($index + 1)); ?></span></div>
-                  <h3><?php echo esc_html($step['title'] ?? ''); ?></h3>
-                  <p><?php echo esc_html($step['description'] ?? ''); ?></p>
-                </article>
-              </li>
-            <?php endforeach; ?>
-          </ol>
+        <section class="mt-5" aria-labelledby="club-works-title">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-4" data-aos="fade-up">
+              <h2 class="mt-section-title" id="club-works-title"><?php echo esc_html($club_title); ?></h2>
+            </div>
+            <div class="col-lg-8" data-aos="fade-up" data-aos-delay="100">
+              <ol class="row g-3 justify-content-center list-unstyled mb-0">
+                <?php foreach (array_values($club_steps) as $index => $step) : ?>
+                  <li class="col-sm-6">
+                    <article class="mt-card mt-deliver-card">
+                      <div class="mt-deliver-icon-shell" aria-hidden="true"><span class="fw-bold"><?php echo esc_html((string) ($index + 1)); ?></span></div>
+                      <h3><?php echo esc_html($step['title'] ?? ''); ?></h3>
+                      <p><?php echo esc_html($step['description'] ?? ''); ?></p>
+                    </article>
+                  </li>
+                <?php endforeach; ?>
+              </ol>
+            </div>
+          </div>
         </section>
       <?php endif; ?>
     </div>
