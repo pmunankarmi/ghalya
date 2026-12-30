@@ -210,11 +210,11 @@ function ghalya_acf_home_fields()
         ghalya_acf_plain_field('home', 'join_button', __('Join button', 'ghalya')),
 
         ghalya_acf_section_tab('partners', __('Partners', 'ghalya')),
-        ghalya_acf_plain_field('home', 'partners_eyebrow', __('Partners eyebrow', 'ghalya')),
-        ghalya_acf_plain_field('home', 'partners_title', __('Partners title', 'ghalya')),
-        ghalya_acf_plain_field('home', 'partners_mobile_prefix', __('Mobile universe prefix', 'ghalya')),
-        ghalya_acf_plain_field('home', 'partners_mobile_suffix', __('Mobile universe suffix', 'ghalya')),
-        ghalya_acf_plain_field('home', 'partners_mobile_copy', __('Mobile partners copy', 'ghalya')),
+        ghalya_acf_plain_field('home', 'partners_eyebrow', __('Legacy desktop partners eyebrow (not displayed)', 'ghalya')),
+        ghalya_acf_plain_field('home', 'partners_title', __('Legacy desktop partners title (not displayed)', 'ghalya')),
+        ghalya_acf_plain_field('home', 'partners_mobile_prefix', __('Universe heading prefix (desktop and mobile)', 'ghalya')),
+        ghalya_acf_plain_field('home', 'partners_mobile_suffix', __('Universe heading suffix (desktop and mobile)', 'ghalya')),
+        ghalya_acf_plain_field('home', 'partners_mobile_copy', __('Universe pink label (desktop and mobile)', 'ghalya')),
         ghalya_acf_plain_field('home', 'partners_label', __('Partner carousel description', 'ghalya')),
         $partner_logos_field,
 
