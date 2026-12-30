@@ -5,7 +5,7 @@ if (!$stats) {
     return;
 }
 ?>
-<section class="mt-section mt-section-white" aria-labelledby="impact-title">
+<section class="mt-section mt-section-white mt-impact-section" aria-labelledby="impact-title">
   <div class="container">
     <h2 class="mt-section-title text-center mb-5" id="impact-title"><?php echo esc_html(ghalya_content_text($content, 'impact_title')); ?></h2>
     <div class="row g-4">
