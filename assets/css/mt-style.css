@@ -54,6 +54,7 @@
   --mt-faq-title-size: 18px;
   --mt-faq-body-size: 15px;
   --mt-form-desktop-min-height: 730px;
+  --mt-collaboration-gap: clamp(2rem, 4.4vw, 4rem);
 }
 
 /* Base document styles */
@@ -569,9 +570,38 @@ a {
   line-height: 1.45;
 }
 
+/* Keep both collaboration dividers on the same container content edges. */
+.mt-section.mt-impact-section {
+  padding-bottom: var(--mt-collaboration-gap);
+}
+
+.mt-section.mt-deliver-section {
+  padding-block: 0 var(--mt-collaboration-gap);
+}
+
+.mt-deliver-block,
+.mt-club-works {
+  border-top: 1px solid var(--mt-line);
+  padding-top: var(--mt-collaboration-gap);
+}
+
+.mt-deliver-block:not(:last-child) {
+  padding-bottom: var(--mt-collaboration-gap);
+}
+
+.mt-club-works .mt-section-title {
+  margin-bottom: clamp(1.5rem, 3.3vw, 3rem);
+}
+
 .mt-deliver-card {
   position: relative;
   overflow: hidden;
+  padding: 1rem 1.5rem;
+  text-align: center;
+}
+
+.mt-deliver-card .mt-deliver-icon-shell {
+  margin-inline: auto;
 }
 .mt-deliver-card::after {
   display: none;
@@ -1526,35 +1556,36 @@ a {
     line-height: 1.35;
   }
 
-  .mt-deliver-section .col-sm-6 {
+  .mt-deliver-block .col-sm-6 {
     width: 50%;
   }
-  .mt-deliver-section .mt-eyebrow {
+  .mt-deliver-block .mt-eyebrow {
     display: none;
   }
-  .mt-deliver-section .mt-card {
+  .mt-deliver-block .mt-card {
     min-height: 108px;
     display: grid;
     grid-template-columns: 34px 1fr;
     column-gap: 7px;
     padding: 12px;
+    text-align: start;
     border: 0;
     border-radius: 17px;
     box-shadow: none;
   }
-  .mt-deliver-section .mt-deliver-icon-shell {
+  .mt-deliver-block .mt-deliver-icon-shell {
     grid-row: 1 / 3;
     width: 34px;
     height: 34px;
     margin: 0;
     background: #fff0f8;
   }
-  .mt-deliver-section .mt-card h3 {
+  .mt-deliver-block .mt-card h3 {
     align-self: end;
     margin: 0;
     font-size: 14px;
   }
-  .mt-deliver-section .mt-card p {
+  .mt-deliver-block .mt-card p {
     font-size: 9px;
     line-height: 1.3;
   }
