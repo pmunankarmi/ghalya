@@ -51,6 +51,7 @@ function ghalya_default_content($screen, $language)
                     array('title' => 'Unlock Premium Brand Partnerships', 'description' => 'Access paid and gift-supported collaborations with leading brands.'),
                     array('title' => 'Exclusive Product Perks', 'description' => 'Be first in line for free gifts, new product drops, and VIP invitations.'),
                 ),
+                'benefits_more' => '…and more.',
                 'deliver_eyebrow' => 'Simple deliverables',
                 'deliver_title' => 'What you’ll deliver per campaign',
                 'deliverables' => array(
@@ -121,6 +122,7 @@ function ghalya_default_content($screen, $language)
                 'tier_name' => 'Micro Creator',
                 'tier_amount' => '2,000 SAR',
                 'creator_label' => 'Creator',
+                'badge_prefix' => 'Ghalya Club',
                 'tier_suffix' => 'in Ghalya loyalty points',
                 'deliverables_label' => 'Expected Deliverables',
                 'deliverables' => array(array('text' => '1 store visit'), array('text' => '2 Reels / TikToks'), array('text' => '2 Story sets')),
@@ -142,7 +144,10 @@ function ghalya_default_content($screen, $language)
                 'intro' => 'Pick one or more partners you would like to create for.',
                 'brands_label' => 'Select Brands',
                 'brand_choices' => ghalya_default_choice_rows(array('Danube' => 'Danube', 'BinDawood' => 'BinDawood', 'Delsey' => 'Delsey', 'Kipling' => 'Kipling', 'Zahrat Al Rawdah' => 'Zahrat Al Rawdah')),
+                'idea_label' => 'Your content idea',
+                'idea_placeholder' => 'Describe your unique story concept...',
                 'availability_label' => 'Earliest availability',
+                'availability_placeholder' => 'Select Date',
             ),
             'contact' => array(
                 'intro' => 'Where should the Ghalya team reach you about this campaign?',
@@ -216,6 +221,7 @@ function ghalya_default_content($screen, $language)
                     array('title' => 'شراكات مع علامات رائدة', 'description' => 'احصل على فرص تعاون مدفوعة وهدايا مع ألمع الأسماء.'),
                     array('title' => 'مزايا حصرية للمنتجات', 'description' => 'كن أول من يحصل على هدايا مجانية وإصدارات جديدة ودعوات خاصة.'),
                 ),
+                'benefits_more' => '…وأكثر.',
                 'deliver_eyebrow' => 'مهام واضحة',
                 'deliver_title' => 'ما ستقدمه لكل حملة',
                 'deliverables' => array(
@@ -282,6 +288,7 @@ function ghalya_default_content($screen, $language)
                 'intro' => 'هذا هو مستوى البداية المخصص لك للحملة.',
                 'tier_name' => 'صانع محتوى مايكرو', 'tier_amount' => '2,000 ريال', 'tier_suffix' => 'كنقاط ولاء في غالية',
                 'creator_label' => 'صانع محتوى',
+                'badge_prefix' => 'غالية كلوب',
                 'deliverables_label' => 'المهام المتوقعة',
                 'deliverables' => array(array('text' => 'زيارة فرع واحدة'), array('text' => '2 فيديو ريلز'), array('text' => 'مجموعتان من الستوري')),
                 'note' => 'بناءً على عدد متابعيك وفئة ملفك الشخصي، هذا هو مستوى البداية المخصص لك. يمكن استبدال نقاط غالية لدى أكثر من 5 علامات تجارية شريكة في المملكة.',
@@ -298,7 +305,10 @@ function ghalya_default_content($screen, $language)
                 'intro' => 'حدد علامة واحدة أو أكثر ترغب في صناعة المحتوى لها.',
                 'brands_label' => 'حدد العلامات التجارية',
                 'brand_choices' => ghalya_default_choice_rows(array('Danube' => 'Danube', 'BinDawood' => 'BinDawood', 'Delsey' => 'Delsey', 'Kipling' => 'Kipling', 'Zahrat Al Rawdah' => 'Zahrat Al Rawdah')),
+                'idea_label' => 'فكرة المحتوى',
+                'idea_placeholder' => 'صف مفهوم قصتك المميز...',
                 'availability_label' => 'أقرب تاريخ متاح',
+                'availability_placeholder' => 'حدد التاريخ',
             ),
             'contact' => array(
                 'intro' => 'كيف يمكن لفريق غالية التواصل معك بشأن هذه الحملة؟',

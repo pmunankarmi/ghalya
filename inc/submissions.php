@@ -4,6 +4,9 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+/** Longest content idea accepted from the proposal step. */
+define('GHALYA_CONTENT_IDEA_MAX_LENGTH', 350);
+
 function ghalya_register_submission_post_type()
 {
     register_post_type('ghalya_submission', array(
@@ -346,6 +349,13 @@ function ghalya_handle_application_submission()
         ghalya_redirect_submission_error($language, 'invalid');
     }
 
+    $proposal_key = $language . ':mt-step-4';
+
+    if (isset($application[$proposal_key]['content_idea'])) {
+        $content_idea = $application[$proposal_key]['content_idea'];
+        $application[$proposal_key]['content_idea'] = is_string($content_idea) ? mb_substr($content_idea, 0, GHALYA_CONTENT_IDEA_MAX_LENGTH) : '';
+    }
+
     $contact_key = $language . ':mt-step-5';
     $application[$contact_key]['email'] = $email;
     $application[$contact_key]['phone'] = $phone;
@@ -516,7 +526,7 @@ function ghalya_export_submissions()
 
     $output = fopen('php://output', 'w');
     fwrite($output, "\xEF\xBB\xBF");
-    fputcsv($output, array('ID', 'Submitted', 'Status', 'Language', 'Full name', 'Email', 'Phone', 'Instagram handle', 'Followers', 'City', 'Categories', 'Assigned tier', 'Tier amount', 'Instagram URL', 'TikTok URL', 'Snapchat', 'Previous content', 'Brands', 'Availability', 'Admin mail status', 'Applicant mail status', 'Reviewer notes'));
+    fputcsv($output, array('ID', 'Submitted', 'Status', 'Language', 'Full name', 'Email', 'Phone', 'Instagram handle', 'Followers', 'City', 'Categories', 'Assigned tier', 'Tier amount', 'Instagram URL', 'TikTok URL', 'Snapchat', 'Previous content', 'Brands', 'Availability', 'Admin mail status', 'Applicant mail status', 'Reviewer notes', 'Content idea'));
 
     foreach ($submissions as $submission) {
         $application = get_post_meta($submission->ID, '_ghalya_application', true);
@@ -546,6 +556,7 @@ function ghalya_export_submissions()
             get_post_meta($submission->ID, '_ghalya_mail_status', true),
             get_post_meta($submission->ID, '_ghalya_applicant_mail_status', true),
             get_post_meta($submission->ID, 'ghalya_reviewer_notes', true),
+            ghalya_export_value($application, $language, 4, 'content_idea'),
         ));
     }
 

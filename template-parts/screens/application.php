@@ -18,7 +18,8 @@ $progress_pages = ghalya_application_pages($language);
 $progress_page_ids = wp_list_pluck($progress_pages, 'ID');
 $progress_step = array_search(get_queried_object_id(), $progress_page_ids, true);
 $progress_step = $progress_step === false ? $step : $progress_step;
-$total_steps = $progress_pages ? count($progress_pages) : count($steps);
+// The confirmation page is the final step, so it counts towards the total.
+$total_steps = ($progress_pages ? count($progress_pages) : count($steps)) + 1;
 $step_label = sprintf(__('Step %1$d of %2$d', 'ghalya'), $progress_step + 1, $total_steps);
 $tier_label = isset($selected_tier['label']) ? trim((string) $selected_tier['label']) : '';
 $creator_label = ghalya_content_text($content, 'creator_label');
@@ -28,6 +29,10 @@ $tier_amount = !empty($selected_tier['reward_amount']) ? (string) $selected_tier
 if ($tier_label !== '') {
     $tier_name = $language === 'ar' ? trim($creator_label . ' ' . $tier_label) : trim($tier_label . ' ' . $creator_label);
 }
+
+$badge_prefix = ghalya_content_text($content, 'badge_prefix');
+$tier_name = ghalya_tier_badge($badge_prefix, $tier_name);
+$idea_max_length = GHALYA_CONTENT_IDEA_MAX_LENGTH;
 ?>
 <main class="mt-form-page">
   <?php if ($is_contact && !empty($_GET['submission_error'])) : ?>
@@ -59,7 +64,7 @@ if ($tier_label !== '') {
         class="mt-form-card mt-js-form"
         data-aos="fade-up"
         data-aos-delay="80"
-        <?php if ($screen === 'tier') : ?>data-mt-tier-options="<?php echo esc_attr(wp_json_encode($tiers)); ?>" data-mt-assigned-tier-index="<?php echo esc_attr((string) $selected_tier_index); ?>" data-mt-creator-label="<?php echo esc_attr($creator_label); ?>"<?php endif; ?>
+        <?php if ($screen === 'tier') : ?>data-mt-tier-options="<?php echo esc_attr(wp_json_encode($tiers)); ?>" data-mt-assigned-tier-index="<?php echo esc_attr((string) $selected_tier_index); ?>" data-mt-creator-label="<?php echo esc_attr($creator_label); ?>" data-mt-badge-prefix="<?php echo esc_attr($badge_prefix); ?>"<?php endif; ?>
         <?php if ($is_contact) : ?>data-mt-sendmail<?php else : ?>data-mt-next="<?php echo esc_url($next_url); ?>"<?php endif; ?>
         method="<?php echo $is_contact ? 'post' : 'get'; ?>"
       >
@@ -178,8 +183,15 @@ if ($tier_label !== '') {
             </div>
           </div>
           <div class="mt-field mt-4">
+            <label class="mt-label" for="content-idea"><?php echo esc_html(ghalya_content_text($content, 'idea_label')); ?></label>
+            <textarea class="mt-input mt-textarea" id="content-idea" name="content_idea" required rows="4" maxlength="<?php echo esc_attr((string) $idea_max_length); ?>" aria-describedby="content-idea-count" placeholder="<?php echo esc_attr(ghalya_content_text($content, 'idea_placeholder')); ?>"></textarea>
+            <span class="mt-char-count" id="content-idea-count" dir="ltr" data-mt-char-count="content-idea">0 / <?php echo esc_html((string) $idea_max_length); ?></span>
+          </div>
+          <div class="mt-field mt-4">
             <label class="mt-label" for="availability"><?php echo esc_html(ghalya_content_text($content, 'availability_label')); ?></label>
-            <input class="mt-input" id="availability" min="<?php echo esc_attr(current_time('Y-m-d')); ?>" name="availability" required type="date" />
+            <div class="mt-date-field" data-mt-date-field data-mt-placeholder="<?php echo esc_attr(ghalya_content_text($content, 'availability_placeholder')); ?>">
+              <input class="mt-input" id="availability" min="<?php echo esc_attr(current_time('Y-m-d')); ?>" name="availability" required type="date" />
+            </div>
           </div>
         <?php endif; ?>
 

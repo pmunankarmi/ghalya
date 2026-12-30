@@ -5,19 +5,21 @@
   var applicationStorageKey = "mt-ghalya-application";
   var applicationState = readApplicationState();
 
-  // Read the saved multi-step application from a cookie or local fallback.
+  // Prefer local storage: the cookie can omit the content idea when it is too long.
   function readApplicationState() {
-    var cookieMatch = document.cookie.match(
-      new RegExp("(?:^|; )" + applicationCookieName + "=([^;]*)"),
-    );
-    var savedValue = cookieMatch ? decodeURIComponent(cookieMatch[1]) : "";
+    var savedValue = "";
+
+    try {
+      savedValue = window.localStorage.getItem(applicationStorageKey) || "";
+    } catch (error) {
+      savedValue = "";
+    }
 
     if (!savedValue) {
-      try {
-        savedValue = window.localStorage.getItem(applicationStorageKey) || "";
-      } catch (error) {
-        savedValue = "";
-      }
+      var cookieMatch = document.cookie.match(
+        new RegExp("(?:^|; )" + applicationCookieName + "=([^;]*)"),
+      );
+      savedValue = cookieMatch ? decodeURIComponent(cookieMatch[1]) : "";
     }
 
     try {
@@ -30,11 +32,22 @@
   // Save to a cookie on hosted pages and local storage for direct file previews.
   function writeApplicationState() {
     var savedValue = JSON.stringify(applicationState);
+    var cookieValue = encodeURIComponent(savedValue);
+
+    // Browsers reject cookies over about 4 KB, and Arabic text encodes to six
+    // characters per letter. PHP only needs the profile step from the cookie.
+    if (cookieValue.length > 3800) {
+      cookieValue = encodeURIComponent(
+        JSON.stringify(applicationState, function (key, value) {
+          return key === "content_idea" ? undefined : value;
+        }),
+      );
+    }
 
     document.cookie =
       applicationCookieName +
       "=" +
-      encodeURIComponent(savedValue) +
+      cookieValue +
       "; max-age=2592000; path=/; SameSite=Lax";
 
     try {
@@ -191,6 +204,12 @@
       language === "ar"
         ? (creatorLabel + " " + label).trim()
         : (label + " " + creatorLabel).trim();
+    var badgePrefix = (form.getAttribute("data-mt-badge-prefix") || "").trim();
+
+    if (badgePrefix && displayName && displayName.indexOf(badgePrefix) < 0) {
+      displayName = badgePrefix + " · " + displayName;
+    }
+
     var nameNode = form.querySelector("[data-mt-tier-name]");
     var amountNode = form.querySelector("[data-mt-tier-amount]");
     var valueField = form.querySelector("[data-mt-tier-value]");
@@ -264,6 +283,42 @@
     }
   }
 
+  // Show the bottom Join button on larger screens once the hero button scrolls away.
+  function setupStickyJoin() {
+    var stickyJoin = document.querySelector("[data-mt-sticky-join]");
+    var heroJoin = document.querySelector("[data-mt-hero-join]");
+
+    if (!stickyJoin || !heroJoin || !("IntersectionObserver" in window)) {
+      return;
+    }
+
+    new IntersectionObserver(function (entries) {
+      var entry = entries[entries.length - 1];
+      stickyJoin.classList.toggle(
+        "mt-is-visible",
+        !entry.isIntersecting && entry.boundingClientRect.top < 0,
+      );
+    }).observe(heroJoin);
+  }
+
+  // Refresh the character count and the empty-date placeholder.
+  function updateFieldHints(form) {
+    form.querySelectorAll("[data-mt-char-count]").forEach(function (counter) {
+      var field = document.getElementById(
+        counter.getAttribute("data-mt-char-count"),
+      );
+
+      if (field) {
+        counter.textContent = field.value.length + " / " + field.maxLength;
+      }
+    });
+
+    form.querySelectorAll("[data-mt-date-field]").forEach(function (wrapper) {
+      var input = wrapper.querySelector("input");
+      wrapper.classList.toggle("mt-is-empty", !input.value);
+    });
+  }
+
   // The server adds this flag only after PHP has sent the application.
   if (new URLSearchParams(window.location.search).get("submitted") === "1") {
     clearApplicationState();
@@ -275,6 +330,7 @@
   });
 
   setupTierChoices();
+  setupStickyJoin();
 
   // Reveal key page sections as they enter the viewport.
   if (typeof window.AOS !== "undefined") {
@@ -451,11 +507,14 @@
         errorPlacement: function (error, element) {
           var agreement = element.closest(".mt-agree");
           var choices = element.closest(".mt-chip-row");
+          var dateField = element.closest(".mt-date-field");
 
           if (agreement.length) {
             error.insertAfter(agreement);
           } else if (choices.length) {
             error.insertAfter(choices);
+          } else if (dateField.length) {
+            error.insertAfter(dateField);
           } else {
             error.insertAfter(element);
           }
@@ -552,13 +611,16 @@
   document.querySelectorAll(".mt-js-form").forEach(function (form) {
     restoreApplicationForm(form);
     updateAssignedTier(form);
+    updateFieldHints(form);
 
     form.addEventListener("input", function () {
       saveApplicationForm(form);
+      updateFieldHints(form);
     });
 
     form.addEventListener("change", function () {
       saveApplicationForm(form);
+      updateFieldHints(form);
     });
 
     form.addEventListener("submit", function () {

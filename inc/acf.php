@@ -83,6 +83,9 @@ function ghalya_acf_application_fields($screen)
             ghalya_acf_plain_field($screen, 'creator_label', __('Creator label', 'ghalya'), 'text', array(
                 'instructions' => __('Used with the selected homepage tier label, for example “Micro Creator”.', 'ghalya'),
             )),
+            ghalya_acf_plain_field($screen, 'badge_prefix', __('Badge prefix', 'ghalya'), 'text', array(
+                'instructions' => __('Shown before the tier name, for example “Ghalya Club · Micro Creator”. Leave blank to hide it.', 'ghalya'),
+            )),
             ghalya_acf_plain_field($screen, 'tier_suffix', __('Reward description', 'ghalya')),
             ghalya_acf_plain_field($screen, 'deliverables_label', __('Deliverables heading', 'ghalya')),
             ghalya_acf_text_rows($screen, 'deliverables', __('Deliverables', 'ghalya')),
@@ -105,7 +108,10 @@ function ghalya_acf_application_fields($screen)
         $fields = array_merge($fields, array(
             ghalya_acf_plain_field($screen, 'brands_label', __('Brands label', 'ghalya')),
             ghalya_acf_choice_rows($screen, 'brand_choices', __('Brand choices', 'ghalya')),
+            ghalya_acf_plain_field($screen, 'idea_label', __('Content-idea label', 'ghalya')),
+            ghalya_acf_plain_field($screen, 'idea_placeholder', __('Content-idea placeholder', 'ghalya')),
             ghalya_acf_plain_field($screen, 'availability_label', __('Availability label', 'ghalya')),
+            ghalya_acf_plain_field($screen, 'availability_placeholder', __('Availability placeholder', 'ghalya')),
         ));
     }
 
@@ -223,6 +229,7 @@ function ghalya_acf_home_fields()
         ghalya_acf_plain_field('home', 'benefits_title', __('Benefits title', 'ghalya')),
         ghalya_acf_plain_field('home', 'benefits_intro', __('Benefits introduction', 'ghalya'), 'textarea', array('rows' => 3, 'new_lines' => '')),
         $benefits_field,
+        ghalya_acf_plain_field('home', 'benefits_more', __('Line after the benefits', 'ghalya')),
 
         ghalya_acf_section_tab('impact', __('Impact', 'ghalya')),
         ghalya_acf_plain_field('home', 'impact_title', __('Impact title', 'ghalya')),
@@ -361,6 +368,33 @@ function ghalya_load_home_field_default($value, $post_id, $field)
 add_filter('acf/load_value/key=field_ghalya_home_hero_breakdown_label', 'ghalya_load_home_field_default', 10, 3);
 add_filter('acf/load_value/key=field_ghalya_home_hero_breakdown_text', 'ghalya_load_home_field_default', 10, 3);
 add_filter('acf/load_value/key=field_ghalya_home_club_works_title', 'ghalya_load_home_field_default', 10, 3);
+add_filter('acf/load_value/key=field_ghalya_home_benefits_more', 'ghalya_load_home_field_default', 10, 3);
+
+/** Supply defaults for fields added after the application pages were created. */
+function ghalya_load_application_field_default($value, $post_id, $field)
+{
+    if (!is_numeric($post_id) || !preg_match('/^field_ghalya_(tier|proposal)_(.+)$/', $field['key'], $matches)) {
+        return $value;
+    }
+
+    list(, $screen, $field_name) = $matches;
+
+    if (metadata_exists('post', (int) $post_id, 'ghalya_' . $screen . '_content_' . $field_name)) {
+        return $value;
+    }
+
+    $language = function_exists('pll_get_post_language') ? pll_get_post_language((int) $post_id, 'slug') : '';
+    if (!in_array($language, array('en', 'ar'), true)) {
+        $language = get_post_meta((int) $post_id, '_ghalya_language', true);
+    }
+
+    $defaults = ghalya_default_content($screen, $language === 'ar' ? 'ar' : 'en');
+    return $defaults[$field_name] ?? $value;
+}
+add_filter('acf/load_value/key=field_ghalya_tier_badge_prefix', 'ghalya_load_application_field_default', 10, 3);
+add_filter('acf/load_value/key=field_ghalya_proposal_idea_label', 'ghalya_load_application_field_default', 10, 3);
+add_filter('acf/load_value/key=field_ghalya_proposal_idea_placeholder', 'ghalya_load_application_field_default', 10, 3);
+add_filter('acf/load_value/key=field_ghalya_proposal_availability_placeholder', 'ghalya_load_application_field_default', 10, 3);
 
 /** Repeater load defaults use ACF sub-field keys before value formatting. */
 function ghalya_load_club_steps_default($value, $post_id, $field)
